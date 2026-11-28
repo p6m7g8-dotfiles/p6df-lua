@@ -50,18 +50,33 @@ p6df::modules::lua::home::symlinks() {
 ######################################################################
 #<
 #
+# Function: p6df::modules::lua::external::brews()
+#
+#>
+######################################################################
+p6df::modules::lua::external::brews() {
+
+  p6df::core::homebrew::cli::brew::install luarocks
+
+  p6_return_void
+}
+
+######################################################################
+#<
+#
 # Function: p6df::modules::lua::langs()
 #
 #>
 ######################################################################
 p6df::modules::lua::langs() {
 
-  # nuke the old one
-  local previous=$(p6df::modules::lua::luaenv::latest::installed)
-  luaenv uninstall -f "$previous"
-
   # get the shiny one
   local latest=$(p6df::modules::lua::luaenv::latest)
+  # nuke the old one
+  local previous=$(p6df::modules::lua::luaenv::latest::installed)
+  if [[ -n "$previous" && "$previous" != "$latest" ]]; then
+    luaenv uninstall -f "$previous"
+  fi
   luaenv install -s "$latest"
 
   luaenv global "$latest"

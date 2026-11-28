@@ -36,6 +36,7 @@ TODO: Add a short summary of this module.
 ##### p6df-lua/init.zsh
 
 - `p6df::modules::lua::deps()`
+- `p6df::modules::lua::external::brews()`
 - `p6df::modules::lua::home::symlinks()`
 - `p6df::modules::lua::langmgr::init()`
 - `p6df::modules::lua::langs()`
